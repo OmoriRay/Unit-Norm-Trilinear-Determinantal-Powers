@@ -1,0 +1,17 @@
+{
+  "title": "Unit trilinear forms, Clifford modules and determinantal powers on cycles",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "A manuscript and exact finite checks for unitary realizations, spectral separation and definite Hermitian powers of vertex matching polynomials with cycle corrections.",
+  "license": "MIT",
+  "keywords": [
+    "Clifford modules",
+    "real stability",
+    "determinantal representations"
+  ]
+}

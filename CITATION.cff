@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript."
+title: "Unit trilinear forms, Clifford modules and determinantal powers on cycles"
+type: software
+authors:
+  - name: omoriray
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Unit trilinear forms, Clifford modules and determinantal powers on cycles"
+  authors:
+    - name: omoriray
+  year: 2026

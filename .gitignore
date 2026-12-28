@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.cache/
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.xdv
+paper/*.synctex.gz
