@@ -25,7 +25,7 @@
 \emergencystretch=2em
 \title[Unit trilinear forms and determinantal powers]{Unit trilinear forms, Clifford modules\\ and determinantal powers on cycles}
 \author{omoriray}
-\date{}
+\date{v2.0.0, 30 December 2026}
 \begin{document}
 \begin{abstract}
 We characterize scalar Hermitian parts of products of three unitary
@@ -33,12 +33,15 @@ families at a norming triple. In formats at least $(2,3,3)$ the test
 uses a positive semidefinite Gram matrix of rank at most three and
 a single choice of orientation for all mixed volumes. Every nonzero
 realizable form in these formats has norm one and least complex
-size two. Already in format $(2,2,2)$ the spectral distance from
-a rank-one form to the realizable set is at least one quarter of
-its norm. We transfer
-these conclusions to matching polynomials with cycle weights by
-elimination at real vertex values. For four bundles we obtain a sharp
-threshold in the number of nonsingleton bundles. Among the
+size two. We determine the spectral distance from rank-one
+targets in the unit ball in every format with three nontrivial
+factors. In the smallest format it is an inverse cubic with sharp
+linear constant $1/4$. For a cycle of any length with each side
+replaced by a bundle of paths, stability reduces to a multilinear
+contraction on Gram spaces. A definite Hermitian power of a given
+exponent is equivalent to a realization in that size. Every stable
+choice admits a power exactly when at most two bundles have more
+than one path. Among the
 two-connected simple graphs without a $K_4$ minor on at most six
 vertices the unique failure of universal definite representability
 up to powers is the three-sun.
@@ -84,7 +87,7 @@ its Hermitian part. Thus in three factors we may sort the dimensions.
 We state our four results at their points of proof. Theorem A
 gives the boundary test and the gap below it. Theorem B concerns
 distance in the spectral norm with no dimension bound. Theorem C
-specifies the polynomial convention and the four-terminal result.
+specifies the polynomial convention and the criterion for arbitrary cycles.
 Theorem D treats all short simple networks in the stated minor
 class. We use vertex variables and fixed edge lengths. The precise
 meaning of a power throughout the graph results is a definite
@@ -107,27 +110,23 @@ of the facts used here.
 Our boundary test determines the common tangent geometry and
 the least size. The slice calculation in the proof of
 \cite[Theorem~F]{Companion} already yields separation in maximum
-entry norm. We give two geometric estimates and then use column
-norms in that calculation to strengthen the spectral bound.
-For graphs we allow arbitrary path lengths, prove the square
-criterion and classify all cases at the minimum obstruction
-order.
+entry norm. Here we optimize the spectral error and exhibit
+extremizers. For graphs we treat arbitrary path lengths and cycle
+orders, then classify all cases at the minimum obstruction order.
 
-The classical sources \cite{Hurwitz,Radon,Clifford} provide historical
-context for composition of squares and anticommuting generators.
-We derive the needed dimension statements below. Our arguments use
-elementary finite-dimensional linear algebra. Recall that a Hermitian
-matrix has an orthonormal eigenbasis by maximizing its real quadratic
-form on the unit sphere, differentiating in perpendicular directions
-and inducting on the invariant orthogonal complement. Commuting
-Hermitian matrices can thus be diagonalized successively on common
-eigenspaces. The same argument applies to commuting unitaries by
-splitting them into commuting Hermitian real and imaginary parts
-(their inverses commute as well). In particular a real positive
-semidefinite matrix is the Gram matrix of vectors in its rank
-dimension, by taking square roots of the nonnegative eigenvalues.
-Two such lists spanning their spaces differ by an isometry, since
-the Gram matrix determines the norm of every linear combination.
+For the half-plane property and operators preserving stability
+see \cite{COSW,BB}. The planar representation theorem of
+Helton and Vinnikov \cite{HV} contrasts with the obstruction to
+all powers of a real zero polynomial in \cite{Obs}. Netzer and
+Thom \cite{NT} relate powers to representations of algebras with
+involution. For interlacing and sums of squares in the hyperbolic
+setting see \cite{KPV}. Here the variables are attached to
+vertices and the cycle data are fixed.
+
+We use the spectral theorem and Gram factorization in their
+standard finite-dimensional forms \cite{HJ}. For composition
+of squares and Clifford modules see
+\cite{Hurwitz,Radon,Clifford,ABS}.
 
 \section{A maximum below one}
 
@@ -310,98 +309,10 @@ Euclidean inner product gives quaternion multiplication followed by
 conjugation, up to orthogonal changes. Restricting the last space
 can project away length.
 
-For clarity we derive the dimension law behind this interpretation.
-A real Clifford module on $k$ negative generators is a real inner
-product space carrying $k$ skew orthogonal pairwise anticommuting
-operators. These relations define the algebra $\cl_{0,k}$ as the
-real associative algebra of words modulo the relations. The complex
-version uses skew-Hermitian unitaries. A real orthogonal
-multiplication $\R^r\times\R^n\to\R^n$ gives such a module for
-$k=r-1$ by normalizing its first matrix to the identity. Conversely
-the identity and the generators define the multiplication by
-expanding the square. This argument applies also to a single
-complex bundle.
-
-\begin{lem}\label{hr}
-For $n=2^{4a+b}u$, $u$ odd and $0\le b<4$, set
-$\rho(n)=8a+2^b$. The real multiplication above exists exactly
-when $r\le\rho(n)$. The complex module sizes for $k$ generators
-are the multiples of $2^{\lfloor k/2\rfloor}$.
-\end{lem}
-\begin{proof}
-Multiply skew generators by $i$ to get Hermitian involutions.
-Use the matrices
-\[
- X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
- Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
- Z=\diag(1,-1).
-\]
-For $k=2h$ a model on $(\C^2)^{\otimes h}$ has pairs
-\[
- Z^{\otimes(j-1)}\otimes (X\ \text{or}\ Y)
-                  \otimes I^{\otimes(h-j)},\qquad 1\le j\le h .
-\]
-The tensor product here acts separately on each factor. The first
-differing nonidentity position gives anticommutation. Every system
-of $2h$ generators is this system tensored with a multiplicity
-space. Indeed diagonalize $-iH_1H_2$ for the first two involutions
-and identify its two eigenspaces by $H_1$. This gives $X,Y$ on
-the first factor, and anticommutation forces every remaining
-involution to be $Z\otimes H'$ by comparing its four blocks.
-Induction proves the assertion. A matrix commuting with both $X,Y$
-on one factor is identity there tensored with a matrix on the
-remaining space, again by blocks. Thus the commutant of the model
-consists of scalars. An extra involution can be taken to be
-$Z^{\otimes h}$, proving the complex assertion also for odd $k$.
-
-For the real count, a real system complexifies to one with a
-conjugate-linear isometry $J$ squaring to $I$ and anticommuting
-with every $H_j$ (because of the factor $i$). Conversely its fixed
-vectors give a real system of the same real dimension as the
-complex dimension, since every vector splits as
-$(v+Jv)/2+i(v-Jv)/(2i)$ and inner products of fixed vectors are
-real. On that fixed space the operators $-iH_j$ are real skew
-orthogonal. For even $k$ let $J_0$ be ordinary conjugation followed by
-the product of all odd-indexed $H_j$ if $h$ is even, or all
-even-indexed $H_j$ if $h$ is odd. Conjugation changes exactly the
-even-indexed signs. Moving a generator through the product gives
-the required anticommutation and
-\[
- J_0^2=(-1)^{h(h-1)/2+(h\bmod 2)}I
-       =(-1)^{h(h+1)/2}I .
-\]
-On a multiplicity space of dimension $l$, all such isometries
-are $J_0\otimes K$ with $K$ conjugate-linear isometric. Indeed
-dividing by the solution with ordinary conjugation on that space
-gives a linear unitary in the commutant. We need $K^2$ to have the
-same sign as $J_0^2$. The negative sign requires even $l$ by
-taking determinants of $M\bar M=-I$ for $K=M$ times conjugation,
-and is achieved in pairs by $E_2'$ times conjugation.
-
-For $k=2h+1$ the extra generator must have the form
-$Z^{\otimes h}\otimes B$ with $B$ a Hermitian involution, by
-multiplying by $Z^{\otimes h}$ and using the commutant. Since
-$J_0$ changes the sign of $Z^{\otimes h}$ by $(-1)^h$, we need
-$KB=(-1)^{h+1}BK$. For odd $h$ take $B=I$. For even $h$ the
-two eigenspaces must have equal dimension, and interchanging them
-by conjugation with one block sign chosen to give $K^2=\pm I$
-suffices. Including $h=0$, we obtain the minimum real dimensions
-in the table below. Every positive multiple occurs.
-\[
-\begin{array}{c|rrrrrrrr}
- k\bmod 8&0&1&2&3&4&5&6&7\\ \hline
- n_{\min}/16^{\lfloor k/8\rfloor}&1&2&4&4&8&8&8&8 .
-\end{array}
-\]
-For $b=0,1,2,3$ the largest allowed $k$ is respectively
-$8a$ plus $0,1,3,7$, giving $\rho(n)-1$.
-\end{proof}
-
-In particular the common tangent system of rank two or three needs
-real dimension four, with $\rho(4)=4$, and complex dimension two.
-The alternating equation selects a sign when necessary. The
-individual Hurwitz--Radon inequalities alone cannot impose that
-equation or the common rank bound.
+The common tangent system has rank two or three. Its minimum
+complex dimension follows directly from Theorem A. For individual
+families of arbitrarily large rank we use the Clifford construction
+and dimension count in Appendix~\ref{period}.
 
 \begin{exmp}\label{unit}
 Let $e$ denote the first coordinate vector in each space. The
@@ -413,122 +324,313 @@ of the quaternion basis in each space gives integer positive
 examples for every allowed format with $r_i\le4$.
 \end{exmp}
 
-\section{Distances uniform in the matrix size}
+\section{Exact distance on rank-one lines}\label{distance}
 
+Write $u=|s|$ and $D(s)=\dist_\sigma(sE,\overline{\mathcal R})$.
+Orthogonal changes in the inputs preserve realizations, so this
+covers every rank-one target and we may take $s=u$. Distance to a
+set equals distance to its closure.
+
+\medskip
 \noindent\textbf{Theorem B.}
-\emph{In every format dominating $(2,2,2)$,}
+\emph{In sorted dimensions $2\le r_1\le r_2\le r_3$ the distances are}
 \[
- \dist_\sigma(E/2,\overline{\mathcal R})\ge 1/100 .
+\begin{array}{c|c|l}
+ \text{format}&\text{range}&D(s)\\ \hline
+ (2,2,2)&0\le u\le3/2&d\in[0,1/2],\quad 4d(1-d^2)=u\\
+        &u\ge3/2&u-1\\
+ (2,2,n),\ n\ge3&\text{all}&\max\{u/2,u-1\}\\
+ r_2\ge3&0\le u\le1&u
+\end{array}
 \]
-\emph{In every format dominating $(2,3,3)$,}
+\emph{The root in the first row is unique. For $r_2\ge3$ the
+nonzero part of the closure is exactly $\mathcal R_2$ and lies
+on the unit sphere. For $u>1$ in this last group the answer
+depends on the format. Put}
 \[
- \dist_\sigma(E,\overline{\mathcal R})\ge 1/16 .
+ L(u)=\begin{cases}2/\sqrt{4-u}&1<u\le3,\\u-1&u\ge3.\end{cases}
 \]
-\emph{In the latter formats the nonzero part of the closure is
-exactly the realizable part of the unit sphere, a proper subset
-of that sphere.}
+\emph{Then}
+\[
+\begin{array}{c|l}
+ \text{format}&D(s)\quad(u>1)\\ \hline
+ r_3>4&u\\
+ (2,3,3),\ (2,3,4)&\max\{1,u-1\}\\
+ (2,4,4),\ (3,3,4),\ (3,4,4),\ (4,4,4)&\min\{u,L(u)\}\\
+ (3,3,3)&\min\{u,H(u)\}
+\end{array}
+\]
+\emph{Here $H$ is specified by the algebraic endpoint rule
+\eqref{sextic} below. It satisfies $1<H(u)\le L(u)$ and equals
+$u-1$ for $u\ge3$.}
 
+\subsection{Two planes}
+We give the full slice argument of \cite[Theorem~F]{Companion}
+in the notation needed for the optimization. In format $(2,2,n)$
+write the slice at $w$ as $M(w)=
+\left(\begin{smallmatrix}t&b\\a&h\end{smallmatrix}\right)$.
+
+\begin{lem}\label{slice}
+Realizability is equivalent to the existence of a single
+$\lambda\in[-1,1]$ such that for every $w$
+\begin{equation}\label{sliceid}
+ t^2+a^2+b^2+h^2-2\lambda(th-ab)=(1-\lambda^2)\|w\|^2,
+\end{equation}
+with $t^2+a^2\le\|w\|^2$ also required at the endpoints.
+An interior parameter gives a quaternion realization of size two.
+\end{lem}
 \begin{proof}
-Suppose first that $\sn{T-E/2}<1/100$ for a realization.
-At a maximizing triple $x,y,z$ we have
-$.49<c<.51$ and
-$\ip{x}{e}\ip{y}{e}\ip{z}{e}>.96$.
-Each individual absolute projection is greater than $.96$.
-Hence a perpendicular unit tangent in any factor has absolute
-projection on $e$ at most $\sqrt{1-.96^2}$. Each pair entry has
-absolute value at most
+Normalize the first two zeroth matrices to $I$ as in Section~2.
+Call their tangent matrices $U,V$ and the third family $W=tI+Z$,
+where $Z^*=-Z$. Set $K=(UV+VU)/2$, $C=(UV-VU)/2$.
+Then $K$ is a Hermitian contraction and $CC^*=I-K^2$ since
+$UV$ is unitary. From $UZ+ZU=2aI$, $VZ+ZV=2bI$ we get
+$ZVU=VUZ-2aV+2bU$. Substitution in
+$2hI=2tK+UVZ-ZVU$ gives
 \[
- .01+(1-.96^2)/2<.05 .
+ CW=hI-tVU-aV+bU.
 \]
-Choose one tangent in each space. By Lemma~\ref{phase} choose a
-common eigenvector of $Y,Z$ with eigenvalues $y',z'$. Put
-$u=\bar p y'$, $v=\bar p z'$. Then $|\operatorname{Re}u|$ and
-$|\operatorname{Re}v|$ are at most $.05$. For a unit complex
-number $u$ in this strip the squared distance to the nearer of
-$\pm i$ is $2(1-|\im u|)\le2(.05)^2$. Thus $u\bar v$ lies within
-$.15$ of $1$ or $-1$ by the triangle inequality, since
-$2\sqrt2(.05)<.15$. The last pair scalar has magnitude
-$|\operatorname{Re}(pu\bar v)|\ge c-.15>.05$, a contradiction.
+Multiplying by the adjoint on the right gives
+\[
+ \|w\|^2(I-K^2)=(t^2+a^2+b^2+h^2)I-2(th-ab)K .
+\]
+Indeed $VU$ has zero polarized product with $U,V$ since
+$U^2=V^2=-I$, and the same holds for $I$ with either.
+Every eigenvalue of $K$ works for all $w$. The column bound
+follows from $\sn T\le1$.
 
-For the second assertion suppose $\sn{T-E}<1/16$. A realization
-must have norm one by Proposition~\ref{barrier}. At a maximizing
-triple each absolute projection is at least $15/16$. Consequently
-each cross entry of \eqref{gram} has magnitude at most
+Conversely put $\mu=\sqrt{1-\lambda^2}$. When $\mu>0$ take
+quaternion units $\mathbf i,\mathbf j,\mathbf k=\mathbf i\mathbf j$
+in the matrices of Theorem A and use
 \[
- 1/16+1-(15/16)^2=47/256<1/4.
+ U=\mathbf i,\quad V=-\lambda\mathbf i+\mu\mathbf j,\quad
+ W=t-a\mathbf i-\frac{b+\lambda a}{\mu}\mathbf j
+                         +\frac{\lambda t-h}{\mu}\mathbf k .
 \]
-Take one, two and two tangent vectors from the respective lists.
-The corresponding principal matrix of order five is positive
-definite. Indeed bound each cross term using
-$2|t_it_j|\le t_i^2+t_j^2$ to obtain a lower bound
-$(1-4\cdot47/256)\sum t_i^2$. This contradicts Theorem A.
-Open balls disjoint from a set are disjoint from its closure.
-Finally the space of bundles in size two is closed and bounded
-in finite dimensions, and the output coefficients are continuous
-on the closed subset satisfying scalarity. Theorem A therefore
-puts every nonzero limit in $\mathcal R_2$, since a sequence
-converging to such a limit is eventually nonzero. The excluded
-point $E$ proves properness.
+The scalar parts of $W,UW,VW,UVW$ give the four entries since
+$UV=\lambda+\mu\mathbf k$. The sum of squares of the coordinates
+of $\mu W$ is the left side of \eqref{sliceid}, proving isometry.
+At an endpoint \eqref{sliceid} gives $h=\lambda t$, $b=-\lambda a$.
+Factor $\|w\|^2-t^2-a^2=\sum_j z_j(w)^2$ into real linear squares.
+Use pairwise anticommuting skew-Hermitian unitaries $U,J_j$
+(Appendix~\ref{period}), set $V=-\lambda U$ and take
+$W=tI-aU+\sum_j z_j J_j$. Squaring verifies \eqref{bundle}
+and polarization gives all four scalar parts.
 \end{proof}
 
-The qualification about the origin matters. In format $(2,3,3)$
-use the block notation $D$ of Lemma~\ref{phase}, now setting
-$P=\diag(iI_4,-iI_4)$ directly. Take first block
-$I_4$, second blocks $X\otimes I_2,Y\otimes I_2$ and third blocks
-$I_2\otimes X,I_2\otimes Y$, using the Hermitian involutions of
-Lemma~\ref{hr}. The within-list anticommutations give bundles.
-The cross products of blocks from different lists are Hermitian
-by commutation. Both diagonal blocks in every pair product times
-$P$ are skew-Hermitian. The single and triple products have zero
-Hermitian part by the exchange relation and $ABC=CBA$.
-Thus zero occurs in size eight. Literal containment of the entire
-closure in the sphere would be false.
+\begin{proof}[Proof of Theorem B for two planes]
+Let $\delta=\sn{T-uE}$ for a realization. Always $\delta\ge u-1$.
+At an endpoint, $|h(e)|=|t(e)|$ implies $u\le2\delta$.
+For $n\ge3$ and an interior parameter, the two-plane
+$U\operatorname{span}_{\R}\{1,V\}$ in $\HH$ meets the conjugate
+of the $n$-dimensional image of $W$ in at least a line. A unit
+vector in the intersection gives $T(e_1,y,w)=1$ on unit inputs,
+so $\delta\ge1$. Together these bounds give the second format's
+lower bound for all $u$. With $k=\min(u/2,1)$ the slices
+$k w_0\diag(1,-1)$ pass the endpoint test at $-1$ and have
+error $\max(u-k,k)$. In particular for $s$ of either sign and
+$|s|\le1$ the witness is $(s/2)(x_0y_0-x_1y_1)w_0$.
 
-\subsection{A uniform bound along rank-one lines}
-The preceding proofs isolate two different obstructions at a
-maximum. The following estimate instead uses fixed coordinates.
-It applies to every rank-one direction by orthogonal invariance.
-The maximum entry bound $|s|/(2+2\sqrt2)$ obtained after
-\cite[Theorem~H]{Companion} already implies both numerical
-inequalities of Theorem B by restriction to coordinate planes,
-since spectral norm dominates every entry. We can improve the
-constant in spectral norm without diagonalizing a commutator.
+Now let $n=2$. It suffices for the cubic lower bound to consider
+$\delta\le1/2$. Put $g=|\lambda|$. At $w=e_1$ both singular
+values of $M$ are at most $\delta$, so \eqref{sliceid} yields
+\[
+ 1-g^2\le2(1+g)\delta^2,\qquad g\ge1-2\delta^2\ge\delta .
+\]
+At $w=e$, discard $a^2+b^2+2\lambda ab\ge0$ and complete the
+square to get
+\[
+ (t-\lambda h)^2\le(1-g^2)(1-h^2),\qquad
+ u\le\delta+g|h|+\sqrt{(1-g^2)(1-h^2)} .
+\]
+For $0\le |h|\le\delta\le g\le1$ the last two terms sum to
+$\cos(\arccos |h|-\arccos g)$. This increases weakly with $|h|$
+and decreases weakly with $g$. Substituting $\delta,1-2\delta^2$
+gives $u\le4\delta(1-\delta^2)$. The cubic is strictly increasing
+from zero to $3/2$ on the indicated interval.
 
-\begin{prop}\label{slice}
-For every real $s$ and format dominating $(2,2,2)$,
+For equality set $\lambda=1-2d^2$ and
+\begin{equation}\label{optimal}
+ M_d(w)=\begin{pmatrix}(3d-4d^3)w_0&d w_1\\d w_1&d w_0\end{pmatrix}.
+\end{equation}
+There is no mixed term in \eqref{sliceid}. Its $w_1^2$
+coefficient is $2d^2(1+\lambda)=1-\lambda^2$, and its $w_0^2$
+coefficient is $[2d(1-d^2)]^2+(1-\lambda^2)d^2=1-\lambda^2$.
+Explicitly, with $c=\sqrt{1-d^2}$ take $U=\mathbf i$,
+$V=-\lambda\mathbf i+2dc\mathbf j$ and
 \[
- \dist_\sigma(sE,\overline{\mathcal R})\ge |s|/4 .
+ W(w)=w_0\big(3d-4d^3+c(1-4d^2)\mathbf k\big)
+        -w_1(d\mathbf i+c\mathbf j).
 \]
-\end{prop}
-\begin{proof}
-Restrict a realization to coordinate planes containing $e$.
-Write $\delta=\sn{T-sE}$ before restriction. Insert constant
-unitaries as before to make the first two zeroth matrices $I$,
-absorbing their product into the third family $W$. Denote the
-other two matrices by $U,V$, skew-Hermitian unitaries. For a
-unit third input $w$ write the slice as
-$\left(\begin{smallmatrix}t&b\\a&h\end{smallmatrix}\right)$
-and $W(w)=tI+Z$, with $Z^*=-Z$. Put $C=(UV-VU)/2$.
-The identity behind \cite[Theorem~F]{Companion} reads
-\[
- C W(w)=(hI+bU)-V(aI+tU).
-\]
-Indeed $UZ+ZU=2aI$ and $VZ+ZV=2bI$ give
-$ZVU=VUZ-2aV+2bU$. Substitute this in
-$2hI=t(UV+VU)+UVZ-ZVU$.
-
-Each column of the slice error has Euclidean norm at most
-$\delta$ by varying the first unit input. Since
-$\|xI+yU\|_{\rm op}=\sqrt{x^2+y^2}$ for real $x,y$, the identity
-gives
-\[
- \|C W(w)+s\ip{w}{e}VU\|_{\rm op}\le2\delta .
-\]
-Right multiplication by $W(w)$ preserves operator norm.
-Taking $w\perp e$ and then $w=e$ gives
-$|s|-2\delta\le\|C\|_{\rm op}\le2\delta$.
-Continuity passes the bound to the closure.
+These are the size-two formulas of Lemma~\ref{slice} for $d>0$
+and extend by continuity. Equivalently at zero take $U=\mathbf i$,
+$V=-U$, $W=w_0\mathbf j+w_1\mathbf k$. The error matrix is
+$d\left(\begin{smallmatrix}-w_0&w_1\\w_1&w_0\end{smallmatrix}\right)$,
+whose square is $d^2\|w\|^2I$. Beyond $3/2$ keep $M_{1/2}$.
+The triangle inequality gives $1/2+u-3/2=u-1$.
 \end{proof}
+
+\noindent\textbf{Corollary.}
+\emph{The largest universal linear lower bound is $D(s)\ge u/4$.}
+Indeed restriction to planes containing $e$ suffices. At the
+origin the inverse cubic is analytic and odd, and substitution gives
+$D(s)=u/4+u^3/64+O(u^5)$ in the smallest format.
+
+\subsection{Quaternion intersections}
+\begin{proof}[Proof of Theorem B for $r_2\ge3$]
+Zero is realizable in every finite trilinear format. On separate
+tensor factors use skew-Hermitian Clifford generators
+(Appendix~\ref{period}), one per coordinate including coordinate zero.
+Anticommutation within each list gives \eqref{bundle}.
+These three families commute
+across factors, so the product is skew-Hermitian.
+
+For $(2,3,3)$ there is a smaller explicit construction. In the
+normalization of Section~2 take $P=\diag(iI_4,-iI_4)$ and the
+off-diagonal tangent matrices $D$ of Lemma~\ref{phase} with respective
+upper blocks
+\[
+ I_4;\qquad X\otimes I_2,\ Y\otimes I_2;\qquad
+ I_2\otimes X,\ I_2\otimes Y
+\]
+using the Pauli matrices in Appendix~\ref{period}.
+Within each list the blocks are Hermitian involutions anticommuting
+in pairs. Across lists they commute. Thus each tangent is $D(1)$
+on the outer factor tensored with its block, with
+$D(1)=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Each coefficient is a product of commuting Hermitian inner blocks
+times $D(1)^j\diag(i,-i)$ on the outer factor for $0\le j\le3$,
+which is skew-Hermitian. This gives size eight.
+
+By Theorem A all nonzero realizations belong to $\mathcal R_2$.
+This set is compact since the bundle and scalarity equations cut
+out a closed subset of a finite product of unitary groups and the
+coefficients are continuous. Size two cannot give zero here.
+Indeed after normalization each unit tangent of either larger
+family anticommutes with a perpendicular tangent, hence is
+traceless by conjugation. These normalized families take values in
+$\HH$ (the traceless skew-Hermitian two by two matrices are its
+imaginary part). With the first input fixed at $e$, the equation
+for zero would say $\rh(yzP)=0$ on two quaternion subspaces of
+dimension at least three. Their products span $\HH$, since for
+each unit $q$ the subspaces of $y$ and $q\bar z$ meet in dimension
+at least two. But $\rh(P)=0$ and $\rh(\mathbf i P)=
+\rh(\mathbf j P)=\rh(\mathbf k P)=0$ would force $P$ to
+anticommute with all three units, contradicting
+$\mathbf i\mathbf j=\mathbf k$. This proves the closure assertion.
+
+For a nonzero realization use Theorem A and write the inputs as
+quaternions by isometric embeddings with respective images $X,Y,Z$.
+For any fixed unit $x\perp e$
+in the first input, the subspaces $xY$ and $\bar Z$ have intersection
+of dimension at least $r_2+r_3-4\ge2$. A unit vector there gives
+$xy=\bar z$, hence error at least one. Taking zero proves the
+claim for $u\le1$, and if $r_3>4$ only zero is available.
+For $(2,3,3)$ and $(2,3,4)$ use the first spaces
+$\operatorname{span}\{1,\mathbf i\}$ and
+$\operatorname{span}\{1,\mathbf j,\mathbf k\}$ with all distinguished
+vectors $1$. Take the last space to be the second or all of $\HH$.
+The squared error after maximizing over the last unit input is at most
+\[
+ \|xy-u x_0 y_0\|^2=1+u(u-2)x_0^2y_0^2 .
+\]
+This gives the upper bound $\max\{1,u-1\}$ for $u>1$. The
+intersection test and $\sn T\le1$ give both lower bounds.
+
+For a common upper bound take all distinguished vectors $1$.
+Put $k=|x_0y_0|$ for unit $x,y$. Since
+$\sqrt{(1-x_0^2)(1-y_0^2)}\le1-k$, the squared error is at most
+\[
+ 1+2uk-u(4-u)k^2\le L(u)^2 .
+\]
+The maximum on $[0,1]$ is at $1/(4-u)$ for $u\le3$ and at
+one thereafter. Thus $u-1$ is exact for $u\ge3$.
+
+Suppose now the last factor is full and $r_1+r_2\ge6$.
+For $1<u<3$ let $R=4-u$. With the last unit input optimized,
+the squared error at arbitrary nonzero $x,y$, divided by their
+squared norms, is
+\[
+ 1+\frac{u^2x_0^2y_0^2-2ux_0y_0\ip{x}{y}}{\|x\|^2\|y\|^2}.
+\]
+Here we have identified the first two spaces isometrically in
+$\HH$ so that the slice at the distinguished last vector $z_*$ is
+an inner product, using $x\mapsto z_* x$ and $y\mapsto\bar y$.
+Write $a,b$ for their distinguished vectors, $Y$ for the second
+space. Choose $x=a+\xi$ with $\xi\perp a$ in the first space,
+$\xi\in Y$, $\|\xi\|^2=R-1$. This is possible since
+$r_1-1+r_2>4$. Choose its sign so $p=\ip{x}{b}\le\ip{a}{b}$.
+Put $q=\|\operatorname{proj}_{Y^\perp}a\|$ and
+$v=\operatorname{proj}_{Y\cap b^\perp}x$. Then
+$\|v\|^2=R-p^2-q^2$. Taking $y=b-v$, both zeroth coordinates
+are one. The desired lower bound $1+u/R$ reduces to
+\[
+ u-2p+\|v\|^2-1=4-(1+p)^2-q^2\ge0 .
+\]
+Indeed $-\sqrt3\le p\le\sqrt{1-q^2}$, so
+$|1+p|\le1+\sqrt{1-q^2}$. This proves the full-factor row.
+
+It remains to give an exact algebraic rule in format $(3,3,3)$.
+For $1<u<3$ use the following fixed number of real parameters.
+Take $x=x_0+x_1\mathbf i+x_2\mathbf j$ and let $B$ have columns
+$1,\mathbf i,c\mathbf j+d\mathbf k$, with $c^2+d^2=1$.
+Take orthonormal $b,n$ in $\R^4=\HH$. Write $A_x$ for the
+four by three matrix of left multiplication by $x$ on $B$.
+Define $H(u)$ to be the left endpoint in $l>1$ where some such
+parameters make the following ternary sextic nonnegative everywhere.
+\begin{equation}\label{sextic}
+ \det\big(l^2\|x\|^2 I_3-N_x^\T N_x\big),\qquad
+ N_x=(I_4-nn^\T)A_x-u x_0 b e^\T .
+\end{equation}
+Here $e=(1,0,0)^\T$. For $u\ge3$ put $H(u)=u-1$.
+This prescription involves only polynomial signs. For algebraic
+$u$ it gives a finite root selection procedure by real quantifier
+elimination \cite{BPR}. Eliminate the three universally quantified
+coordinates of $x$ and then the existential parameters. Take
+the first feasible endpoint on the $l$-axis.
+
+Indeed insert unit quaternions between successive factors to make
+the first two distinguished vectors $1$. Their imaginary planes
+share a line. Choosing an oriented imaginary frame starting on it
+gives the displayed coordinates. The conjugate last space is
+$n^\perp$ with distinguished vector $b$. Conversely every such
+choice gives a realization, nonzero by the intersection argument.
+For fixed $x,y$, maximizing the absolute error over the last
+unit vector gives $\|N_x y\|$ by orthogonal projection.
+For fixed $x\ne0$, on $e^\perp$ the operator $N_x$ has norm at most
+$\|x\|$. Thus at least two eigenvalues inside the determinant are
+strictly positive for $l>1$, so its sign tests the entire norm
+bound. Feasibility persists for larger $l$.
+
+To see why the endpoint exceeds one, suppose the bound one holds.
+Put $p=A_x^\T b$, $q=A_x^\T n$. Then
+\[
+ qq^\T+u x_0(pe^\T+ep^\T)-u^2x_0^2ee^\T\succeq0 .
+\]
+For $x_0\ne0$ a vector perpendicular to $e,q$ has zero quadratic
+form and hence lies in the kernel, forcing $p\in\operatorname{span}\{e,q\}$.
+Thus the projections of $p,q$ onto $e^\perp$ are collinear for
+every $x$ by continuity. These two linear maps must be proportional
+or have images in a common line. Indeed if one has rank two,
+compare at two arguments with independent images and their sum,
+then add kernel vectors to each argument. If both have rank one,
+use an argument outside both kernels. Proportionality (including
+a zero map) would make a nonzero combination of $b,n$ orthogonal
+to all $x y$ with $y$ in the second tangent plane. For fixed
+nonzero quaternion $h$, the condition $\ip{h}{xy}=0$ for all such
+$y$ confines $\bar x h$ to a two-plane, impossible as $x$ varies
+in three dimensions. A common line would instead give a fixed
+nonzero tangent $y$ with all $xy$ perpendicular to both $b,n$,
+also impossible. Compactness now gives a minimum strictly above
+one. Taking the better of that minimum and zero's error finishes
+the proof.
+\end{proof}
+
+In particular the same strictness argument at $u=1$ and continuity
+of the minimum (it is $1$-Lipschitz) show that zero stays optimal
+on some interval to the right of one in format $(3,3,3)$.
+Matching the distinguished coefficient alone does not determine
+the spectral distance.
 
 \section{Vertex polynomials and powers}\label{graphs}
 
@@ -672,63 +774,69 @@ nonzero real scalings the accessible directions are dense in each
 coordinate space. Endpoint shifts never constrain the remaining
 real variables, since those are translated freely.
 
-\section{Rings and the four-terminal theorem}
+\section{Cycles of path bundles}
 
-Join successive terminals of a triangle or a square by nonempty
-path bundles as above. Orient side $i$ from $i$ to $i+1$ cyclically.
-A nonsingleton side contains at least two paths, regardless of
-its Gram rank. Write $y_i$ for shifted variables, $q_i$ for squared
-lengths and $t=T(u_1,\ldots,u_m)$. After division by the interior
-factors the two polynomials are
-\begin{align}
- f_3&=y_1y_2y_3-q_1y_3-q_2y_1-q_3y_2-2t,\label{f3}\\
- f_4&=y_1y_2y_3y_4-\sum_{i=1}^4 q_i y_{i+2}y_{i+3}
-                 +q_1q_3+q_2q_4-2t,\label{f4}
-\end{align}
-with cyclic indices. In particular the two opposite pairings of
-the square enter with positive signs.
+Fix $m\ge3$ terminals in cyclic order and replace each side
+$i\to i+1$ by a nonempty path bundle with positive edge lengths.
+All path interiors are private. A side is nonsingleton if it
+has more than one path, regardless of its Gram rank.
+Every simple cycle either uses two paths on one side or chooses
+one path on every side. Let $T$ have the latter cycle coefficients
+as entries. Write $y_i$ for shifted variables, $q_i$ for the
+quadratic forms \eqref{length} and $t=T(u_1,\ldots,u_m)$.
+After interior division the polynomial is
+\begin{equation}\label{ring}
+ f_m=\sum_{J\text{ matching of }C_m}
+       \prod_{i\in J}(-q_i)\prod_{v\text{ uncovered by }J}y_v-2t .
+\end{equation}
 
 \medskip
 \noindent\textbf{Theorem C.}
-\emph{For positive lengths the triangle and square are stable
-exactly when every $S_i$ is positive semidefinite and}
+\emph{For every $m\ge3$ stability is equivalent to $S_i\succeq0$
+for every side and}
 \begin{equation}\label{bound}
  |T(u_1,\ldots,u_m)|^2\le\prod_i q_i(u_i)
  \qquad\text{for all real inputs}.
 \end{equation}
-\emph{Under these conditions $T$ descends to the Gram spaces,
-where the bound is the spectral unit ball condition. For stable
-data a power of exponent $d$ exists exactly when the induced form in those
-coordinates admits \eqref{real} of size $d$. For the square,
-all stable instances with at most two nonsingleton bundles have
-a power. Every square with three or four nonsingleton bundles
-admits stable data without any power. Unit lengths give examples
-with integer polynomial coefficients, already on seven vertices
-when three sides are nonsingletons.}
+\emph{The form then descends to a contraction on the Gram spaces.
+A definite Hermitian power of exponent $d$ exists exactly when
+the stability conditions hold and this induced form admits
+\eqref{real} in size $d$. Every stable instance on the given
+network admits some power if and only if at most two sides are
+nonsingletons. For fixed $m$ the smallest counterexamples have
+$m+3$ vertices and can have integer coefficients.}
 
 \begin{proof}[Necessity for stability]
-Fix interior variables generically real. Sending the other terminal
-variables to a common large real number and dividing by the
-corresponding power leaves $y_i y_{i+1}-q_i$ in the limit.
-If $q_i<0$, the nearby real bivariate polynomials still have
-negative $q$ after completing the product and normalizing the
-leading coefficient. Lemma~\ref{realtest} excludes this. Density
-and homogeneity give $S_i\succeq0$.
+Fix interior variables generically real. Send all terminals except
+$i,i+1$ to a common large real value and divide by its $(m-2)$nd
+power. The limit is $y_i y_{i+1}-q_i$. A negative $q_i$ persists
+for large finite values after normalizing the leading coefficient
+and completing the product. Lemma~\ref{realtest} excludes this.
+Density and homogeneity give $S_i\succeq0$.
 
-In the triangle eliminate vertex 3 at $y_3\ne0$. Completing the
-product leaves squared length
-$q_1+2t/y_3+q_2q_3/y_3^2$. In the square eliminate 3 and 4 with
-$D=y_3y_4-q_3\ne0$. Direct expansion gives
-\[
- f_4/D=(y_1-q_4y_3/D)(y_2-q_2y_4/D)
-       -(q_1+2t/D+q_2q_3q_4/D^2).
-\]
-The inverse denominator in either calculation ranges over all
-nonzero reals. Nonnegativity of the quadratic for every such
-value gives \eqref{bound} by completing the square, including
-the linear case when the quadratic coefficient vanishes.
-Density gives the assertion for arbitrary directions.
-
+Let $K$ be the tridiagonal matrix on $3,\ldots,m$ with diagonal
+$y_j$ and off-diagonals $-\sqrt{q_j}$ between $j$ and $j+1$.
+Put $D=\det K$ and denote by $D_L,D_R$ the determinants after
+deleting the first or last vertex respectively, with empty
+determinant one. The coefficient of $y_3$ is $D_L$, nonzero
+generically since its top monomial has coefficient one. Fixing
+$y_4,\ldots,y_m$ accordingly, $D$ attains every nonzero real
+value, even for singular side data. For $D\ne0$ we have
+\begin{equation}\label{completion}
+ \frac{f_m}{D}=
+ \left(y_1-\frac{q_m D_R}{D}\right)
+ \left(y_2-\frac{q_2 D_L}{D}\right)
+ -\left(q_1+\frac{2t}{D}+\frac{\prod_{j=2}^m q_j}{D^2}\right).
+\end{equation}
+Indeed omit side one and the cycle term. The resulting path
+$2,3,\ldots,m,1$ gives the shifts and last squared length by
+\eqref{effective}. Matchings using side one add $-q_1D$ before
+division, and the cycle contributes $-2t$. This includes $m=3$
+where both minors are one. By Lemma~\ref{realtest} the quadratic
+in $1/D$ must be nonnegative throughout the real line. Thus
+\eqref{bound} holds, including the case of zero leading coefficient
+when the linear term must vanish. Independent scalings and
+continuity extend it to all inputs.
 \end{proof}
 
 For the converse we use a one-variable lifting argument related
@@ -772,7 +880,7 @@ root in $x_v$.
 \end{proof}
 
 \begin{lem}\label{ringmatrix}
-On a triangle or square with positive edge lengths, suppose
+On such a cycle of any length, suppose
 path matrices in each bundle are unitaries whose linear
 combination $L_i(u)$ satisfies
 $L_i(u)^*L_i(u)=q_i(u)I$ for real $u$. Then the associated
@@ -784,10 +892,13 @@ block pencil gives the required power if and only if, for all real inputs,
 \begin{proof}
 At generic accessible inputs $q_i>0$ by the unit diagonal
 and density up to scaling. Thus $L_i/\sqrt{q_i}$ is unitary. Eliminate
-all terminals except 1 and 2 as in \eqref{f3}--\eqref{f4}.
-The inverted internal chain has determinant factor $D^d$,
-$D=y_3$ or $y_3y_4-q_3$, and the same scalar diagonal shifts
-as in the scalar calculation. The effective edge matrix is
+all terminals except 1 and 2 as in \eqref{completion}.
+On the internal chain successive unitary basis changes remove
+the normalized factors, so its matrix is unitarily equivalent to
+$K\otimes I_d$ with determinant $D^d$. Its endpoint inverse
+entries give the scalar shifts in \eqref{completion}.
+Restoring the basis changes along the chain gives the effective
+edge matrix
 \[
  L_1+D^{-1}(L_2\cdots L_m)^* .
 \]
@@ -821,7 +932,8 @@ There the conditions are exactly \eqref{bundle} and
 \eqref{real}. Conversely assigned path unitaries can be placed
 on the last edges with all other factors identity.
 
-For stability fix a terminal $v$. Its deletion leaves a chain of
+For sufficiency of the stability conditions, fix a terminal $v$.
+Its deletion leaves a chain of
 bundles with pendant paths. The derivative $F_v$ counts precisely
 this graph. Give each bundle a matrix family from its Gram vectors
 by Lemma~\ref{hr}, using one sufficiently large common size.
@@ -849,7 +961,9 @@ sides scalar lengths times identity. Indeed
 $\rh(D(B_1u)D(h)^*)=\ip{B_1u}{h}I$ by polarization.
 The collapsed sides are direct edges, and their product of
 lengths cancels the denominator of the functional.
-Lemma~\ref{ringmatrix} gives a power
+The other inputs on the reduced graph are one-dimensional, so
+multilinearity extends this identity from their fixed positive
+lengths to arbitrary scalars. Lemma~\ref{ringmatrix} gives a power
 for this reduced polynomial, hence stability. For arbitrary further
 real specializations the bivariate polynomial
 $axy+bx+cy+e$ has $\Delta=bc-ae$. For generic choices $a\ne0$
@@ -861,34 +975,36 @@ restrictions. Lemma~\ref{lift} proves stability.
 
 \subsection{Sharpness and integer certificates}
 
-On a stable square with at most two nonsingleton sides, select
+On a stable cycle with at most two nonsingleton sides, select
 two sides containing all the nonsingletons. Set the coordinates
-on the other two singleton sides to one. The induced tensor
+on all remaining singleton sides to one. The induced tensor
 becomes a bilinear contraction with matrix $B$. The block matrix
 $\left(\begin{smallmatrix}I&B\\B^\T&I\end{smallmatrix}\right)$
 is positive semidefinite by the norm inequality. On Gram vectors
 for the two lists use $D(a)$ and $D(b)^*$ with singleton identities
 between them. Polarization proves the power assertion.
 
-For at least three nonsingleton sides, cyclically put three of
-them first. Index one chosen path on each side by zero. Use
-identity Gram matrices and
-$T_{0000}=1/2$ with every other entry zero. Fixing the fourth
-zeroth vector and absorbing its unitary into its neighbor would
-realize $E/2$ in format $(2,2,2)$ after restriction. Theorem B
-excludes this, whereas \eqref{bound} holds. This proves the
-threshold in Theorem C for every choice of positive lengths.
-For unit lengths all configuration weights are integers since
-$-2T_{0000}=-1$. Each nonsingleton side costs at least one
-interior vertex. The minimum is attained by direct unit edges
-and a second unit path of length two on each of the first three
-sides. The same argument works with all four doubled.
+Conversely select three nonsingleton sides in cyclic order.
+Index one path on every side by zero. Take identity Gram matrices
+and $T_{0\ldots0}=1/2$ with all other entries zero. This satisfies
+\eqref{bound}. Fix every unselected input at its zeroth vector.
+After a cyclic shift begin with a selected factor and multiply
+each selected family on the right by the ordered product of all
+constant unitaries up to the next selected factor. This preserves
+\eqref{bundle}, even for separated selected sides. Restriction
+to two coordinates on each would now realize $E/2$, contrary
+to Theorem B. The construction works at any positive lengths.
+By simplicity each nonsingleton side costs at least one interior
+vertex. Direct unit edges with one additional two-edge unit path
+on each of three sides attain $m+3$. With the direct paths indexed
+by zero, the sole nonzero cycle weight in \eqref{graph} is $-1$.
+This proves the remaining assertions of Theorem C.
 
 Here is a division-free specification of the integer witnesses.
 For a set $S$ of sides let $z_i$ be the ear variable on doubled
 side $i$ (an ear here is an added two-edge path). Start with
 $P_0$ equal to the matching polynomial of the unit ring, namely
-\eqref{f3} or \eqref{f4} with $q_i=1,t=0$. In the next display
+\eqref{ring} with $q_i=1,t=0$. In the next display
 $\partial_i$ differentiates in the original terminal variable
 $x_i$. Then
 \begin{equation}\label{certificate}
@@ -1023,42 +1139,20 @@ isolated vertex contributes $x_v$ with block $x_vI_d$.
 
 \subsection{Reduction of the graph list}
 
-We supply the structural details so that the finite classification
-does not rely on a graph catalogue. A graph contains a $K_4$ minor
-exactly when four disjoint connected vertex sets are pairwise
-joined by edges. To see this, track the preimages of contracted vertices in
-one direction and contract spanning trees in the other. In
-particular four vertices in cyclic order on a cycle with two
-crossing chords give such a minor by shortening the four arcs.
+We use the characterization of $K_4$-minor-free graphs as
+partial $2$-trees \cite[Theorem~9]{BFN}. A $2$-tree starts with
+an edge and successively adds a vertex adjacent to the two ends
+of an existing edge. A subgraph can be completed on the same
+vertices. In construction order, each retained vertex has at
+most two earlier retained neighbors, adjacent if there are two.
+Complete the first two to an edge and extend each smaller
+neighbor set to an existing edge.
 
-\begin{lem}\label{ears}
-In a two-connected graph with no $K_4$ minor, for any specified
-edge there is a vertex of degree two outside its endpoints.
-Consequently for order at least four there are two nonadjacent
-vertices of degree two.
-\end{lem}
-\begin{proof}
-We induct on order, the triangle being immediate. A graph of
-order at least four staying connected upon removal of any two
-vertices has a $K_4$ minor. Indeed take a longest cycle (a cycle
-exists by following a maximal simple path and using minimum degree
-two). Any component outside it must attach at three or more
-vertices, giving a minor by contracting the component and
-shortening the cycle to a triangle. If the cycle spans, minimum
-degree at least three gives a chord. Its two open arcs must be
-connected after deleting its endpoints, so another chord crosses it.
-
-Thus there are two vertices $p,q$ whose deletion disconnects the
-graph. Each resulting component attaches to both, by two-connectivity.
-Adjoin $p,q$ to each component and insert edge $pq$ if absent.
-Each smaller graph is a minor, using a path through a different
-component to supply the edge. It is two-connected, since paths
-avoiding any given deleted vertex can have excursions outside
-the piece shortened to the edge or to a single endpoint.
-Apply induction to $pq$ in each piece. The resulting internal
-vertices retain their degrees and are nonadjacent across pieces.
-At least one lies outside any specified edge.
-\end{proof}
+A $2$-tree of order at least four has two nonadjacent degree-two
+vertices. At order four these are the tips of a diamond. At each
+step the chosen edge meets at most one of the previous pair, so
+a surviving vertex and the new one suffice. In a two-connected
+spanning subgraph both retain degree two by minimum degree.
 
 Suppress each maximal chain of degree-two vertices, retaining
 multiplicity, and call the vertices of degree at least three
@@ -1144,34 +1238,7 @@ cycle weights survive an operation.
 
 \section{Further checks on the obstructions}
 
-We finish with two direct ways to inspect the certificates.
-First, the gap in Theorem B has a simple interpretation in the
-smallest format. Take $0<c<1$ and a maximizing basis in
-$(2,2,2)$. Use the notation
-\[
- a=-T_{110},\qquad b=-T_{101},\qquad h=-T_{011}.
-\]
-Then a necessary condition is $T_{111}=0$ and, for some
-independent choices of the two signs,
-\begin{equation}\label{222}
- h=\operatorname{Re}\big[
- (c+i\sqrt{1-c^2})(a\pm i\sqrt{1-a^2})
-                      (b\pm i\sqrt{1-b^2})\big].
-\end{equation}
-Indeed $u,\bar v$ in the first part of Theorem B have real
-parts $a,b$. Conversely these conditions suffice. For unit
-complex numbers $u,\bar v$ chosen by the signs, take the upper
-blocks $1,pu,pv$ and $P=\diag(p,\bar p)$ in Lemma~\ref{phase}.
-The lower diagonal entries of the pair products are conjugates
-of the upper entries. The triple product has zero Hermitian
-part since scalar blocks commute. This checks every entry and
-gives size two. In particular $a=b=0$ forces $|h|=c$.
-It is the simultaneous vanishing of all three pair entries
-for $0<c<1$ that obstructs the direct-cycle example. At $c=1$
-the same three entries can vanish, as the three distinct
-quaternion generators show.
-
-For a second check, group the terms of the seven-vertex example
+Group the terms of the seven-vertex example
 by their ear monomials. With the same vertex labels as above, put
 \[
  P=x_1x_2x_3x_4-(x_1x_2+x_2x_3+x_3x_4+x_4x_1)+2 .
@@ -1201,10 +1268,12 @@ four ears, independent matching enumeration and
 \eqref{certificate} give respectively $24$, $41$ and $73$
 nonzero coefficients. In the seven-vertex case the formulas
 above agree on all $2^7$ subsets of variables, including the
-zero coefficients. Clearing denominators in the two bivariate
-completions gives degree at most two in each variable separately.
-Thus evaluation on the grid $\{-1,0,1\}$ in each variable
-checks the identities by successive univariate interpolation.
+zero coefficients. For $3\le m\le12$ one can also
+compare coefficients after clearing $D^2$ in \eqref{completion},
+and evaluate the block determinants at exact weighted examples.
+These tests complement the path proof. For the inverse cubic the
+coefficient identities in \eqref{optimal} have degree at most six
+in $d$, so seven distinct rational samples suffice by interpolation.
 
 For Theorem D, enumerate edge subsets, test two-connectivity
 and group by vertex permutations. In a connected graph a minor
@@ -1213,6 +1282,102 @@ its sets. The partition test for $K_4$ and the path lists agree
 on $1,9,152,3810$ labeled graphs of orders three through six,
 respectively. Only labelings of the three-sun fail the parallel
 construction.
+
+\appendix
+\section{Clifford dimensions and Hurwitz--Radon periodicity}\label{period}
+
+We record the dimension law for comparison with Theorem A.
+A real Clifford module on $k$ negative generators is a real inner
+product space carrying $k$ skew orthogonal pairwise anticommuting
+operators. These relations define the algebra $\cl_{0,k}$ as the
+real associative algebra of words modulo the relations. The complex
+version uses skew-Hermitian unitaries. A real orthogonal
+multiplication $\R^r\times\R^n\to\R^n$ gives such a module for
+$k=r-1$ by normalizing its first matrix to the identity. Conversely
+the identity and the generators define the multiplication by
+expanding the square. This argument applies also to a single
+complex bundle.
+
+\begin{lem}\label{hr}
+For $n=2^{4a+b}u$, $u$ odd and $0\le b<4$, set
+$\rho(n)=8a+2^b$. The real multiplication above exists exactly
+when $r\le\rho(n)$. The complex module sizes for $k$ generators
+are the multiples of $2^{\lfloor k/2\rfloor}$.
+\end{lem}
+\begin{proof}
+Multiply skew generators by $i$ to get Hermitian involutions.
+Use the matrices
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ Z=\diag(1,-1).
+\]
+For $k=2h$ a model on $(\C^2)^{\otimes h}$ has pairs
+\[
+ Z^{\otimes(j-1)}\otimes (X\ \text{or}\ Y)
+                  \otimes I^{\otimes(h-j)},\qquad 1\le j\le h .
+\]
+The tensor product here acts separately on each factor. The first
+differing nonidentity position gives anticommutation. Every system
+of $2h$ generators is this system tensored with a multiplicity
+space. Indeed diagonalize $-iH_1H_2$ for the first two involutions
+and identify its two eigenspaces by $H_1$. This gives $X,Y$ on
+the first factor, and anticommutation forces every remaining
+involution to be $Z\otimes H'$ by comparing its four blocks.
+Induction proves the assertion. A matrix commuting with both $X,Y$
+on one factor is identity there tensored with a matrix on the
+remaining space, again by blocks. Thus the commutant of the model
+consists of scalars. An extra involution can be taken to be
+$Z^{\otimes h}$, proving the complex assertion also for odd $k$.
+
+For the real count, a real system complexifies to one with a
+conjugate-linear isometry $J$ squaring to $I$ and anticommuting
+with every $H_j$ (because of the factor $i$). Conversely its fixed
+vectors give a real system of the same real dimension as the
+complex dimension, since every vector splits as
+$(v+Jv)/2+i(v-Jv)/(2i)$ and inner products of fixed vectors are
+real. On that fixed space the operators $-iH_j$ are real skew
+orthogonal. For even $k$ let $J_0$ be ordinary conjugation followed by
+the product of all odd-indexed $H_j$ if $h$ is even, or all
+even-indexed $H_j$ if $h$ is odd. Conjugation changes exactly the
+even-indexed signs. Moving a generator through the product gives
+the required anticommutation and
+\[
+ J_0^2=(-1)^{h(h-1)/2+(h\bmod 2)}I
+       =(-1)^{h(h+1)/2}I .
+\]
+On a multiplicity space of dimension $l$, all such isometries
+are $J_0\otimes K$ with $K$ conjugate-linear isometric. Indeed
+dividing by the solution with ordinary conjugation on that space
+gives a linear unitary in the commutant. We need $K^2$ to have the
+same sign as $J_0^2$. The negative sign requires even $l$ by
+taking determinants of $M\bar M=-I$ for $K=M$ times conjugation,
+and is achieved in pairs by $E_2'$ times conjugation.
+
+For $k=2h+1$ the extra generator must have the form
+$Z^{\otimes h}\otimes B$ with $B$ a Hermitian involution, by
+multiplying by $Z^{\otimes h}$ and using the commutant. Since
+$J_0$ changes the sign of $Z^{\otimes h}$ by $(-1)^h$, we need
+$KB=(-1)^{h+1}BK$. For odd $h$ take $B=I$. For even $h$ the
+two eigenspaces must have equal dimension, and interchanging them
+by conjugation with one block sign chosen to give $K^2=\pm I$
+suffices. Including $h=0$, we obtain the minimum real dimensions
+in the table below. Every positive multiple occurs.
+\[
+\begin{array}{c|rrrrrrrr}
+ k\bmod 8&0&1&2&3&4&5&6&7\\ \hline
+ n_{\min}/16^{\lfloor k/8\rfloor}&1&2&4&4&8&8&8&8 .
+\end{array}
+\]
+For $b=0,1,2,3$ the largest allowed $k$ is respectively
+$8a$ plus $0,1,3,7$, giving $\rho(n)-1$.
+\end{proof}
+
+In particular the common tangent system of rank two or three needs
+real dimension four, with $\rho(4)=4$, and complex dimension two.
+The alternating equation selects a sign when necessary. The
+individual Hurwitz--Radon inequalities alone cannot impose that
+equation or the common rank bound.
 
 \section*{Methodology and AI Assistance Disclosure}
 OpenAI Codex assisted with mathematical derivations, drafting,
@@ -1223,24 +1388,59 @@ Finite computations test examples and enumeration, and do not
 certify the universal quantifiers in the theorems. No independent
 referee review is asserted.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{ABS}
+M.~F. Atiyah, R. Bott and A. Shapiro, Clifford modules,
+\emph{Topology} \textbf{3}, suppl.~1 (1964), 3--38.
+\bibitem{BPR}
+S. Basu, R. Pollack and M.-F. Roy, \emph{Algorithms in Real
+Algebraic Geometry}, 2nd ed., Springer, Berlin, 2006.
+\bibitem{BFN}
+L. Beaudou, F. Foucaud and R. Naserasr, Homomorphism bounds and
+edge-colourings of $K_4$-minor-free graphs,
+\href{https://arxiv.org/abs/1610.03999v2}{arXiv:1610.03999v2} (2018).
+\bibitem{BB}
+J. Borcea and P. Br\"and\'en, The Lee--Yang and P\'olya--Schur
+programs. I. Linear operators preserving stability,
+\emph{Invent. Math.} \textbf{177} (2009), 541--569.
 \bibitem{Branden}
 P. Br\"and\'en, Polynomials with the half-plane property and
 matroid theory, \emph{Adv. Math.} \textbf{216} (2007), 302--320.
+\bibitem{Obs}
+P. Br\"and\'en, Obstructions to determinantal representability,
+\emph{Adv. Math.} \textbf{226} (2011), 1202--1212,
+\href{https://arxiv.org/abs/1004.1382}{arXiv:1004.1382} (2010).
 \bibitem{CX}
 X. Cao and W. Xiao, Determinantal powers of matching polynomials,
 \emph{Preprints.org}, version 1, 16 December 2026,
 \href{https://doi.org/10.20944/preprints202612.1647.v1}{doi:10.20944/preprints202612.1647.v1}.
+\bibitem{COSW}
+Y.-B. Choe, J.~G. Oxley, A.~D. Sokal and D.~G. Wagner,
+Homogeneous multivariate polynomials with the half-plane property,
+\emph{Adv. Appl. Math.} \textbf{32} (2004), 88--187.
 \bibitem{Clifford}
 W.~K. Clifford, Applications of Grassmann's extensive algebra,
 \emph{Amer. J. Math.} \textbf{1} (1878), 350--358.
+\bibitem{HV}
+J.~W. Helton and V. Vinnikov, Linear matrix inequality representation
+of sets, \emph{Comm. Pure Appl. Math.} \textbf{60} (2007), 654--674.
+\bibitem{HJ}
+R.~A. Horn and C.~R. Johnson, \emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge, 2013.
 \bibitem{Hurwitz}
-A. Hurwitz, \"Uber die Composition der quadratischen Formen von
-beliebig vielen Variabeln, \emph{Nachr. Ges. Wiss. G\"ottingen,
-Math.-Phys. Kl.} (1898), 309--316.
+A. Hurwitz, \"Uber die Komposition der quadratischen Formen,
+\emph{Math. Ann.} \textbf{88} (1923), 1--25.
+\bibitem{KPV}
+M. Kummer, D. Plaumann and C. Vinzant, Hyperbolic polynomials,
+interlacers, and sums of squares,
+\emph{Math. Program.} \textbf{153} (2015), 223--245.
+\bibitem{NT}
+T. Netzer and A. Thom, Polynomials with and without determinantal
+representations, \emph{Linear Algebra Appl.} \textbf{437} (2012),
+1579--1595.
 \bibitem{Companion}
 omoriray, Cycle corrections, real stability and Hermitian determinant
-powers on graphs, companion manuscript, version 2.0.0, 29 December 2026.
+powers on graphs, companion manuscript no.~18, version 2.0.0, 29 December 2026.
 \bibitem{Radon}
 J. Radon, Lineare Scharen orthogonaler Matrizen,
 \emph{Abh. Math. Sem. Univ. Hamburg} \textbf{1} (1922), 1--14.

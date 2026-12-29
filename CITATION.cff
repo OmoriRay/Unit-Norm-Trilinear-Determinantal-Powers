@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the accompanying manuscript."
 title: "Unit trilinear forms, Clifford modules and determinantal powers on cycles"
 type: software
+version: "2.0.0"
+date-released: 2026-12-30
 authors:
   - name: omoriray
 license: MIT
@@ -11,3 +13,5 @@ preferred-citation:
   authors:
     - name: omoriray
   year: 2026
+  version: "2.0.0"
+  date-released: 2026-12-30

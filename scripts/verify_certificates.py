@@ -1,4 +1,4 @@
-"""Exact finite certificates over the integers and rationals."""
+"""v2.0.0 (2026-12-30). Exact finite certificates over the integers and rationals."""
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations, permutations, product
@@ -206,21 +206,268 @@ def gaps():
                              ((3, 0, 1, 0, 2), 4)]:
         gram = [[int(i == j) for j in labels] for i in labels]
         verify(rank(gram) == expected)
-    e = Q(1, 100)
-    strip = Q(1, 20)
-    verify(e + (1-(1-4*e)**2)/2 < strip)
-    verify(8*strip**2 < Q(15, 100)**2)
-    reject(8*strip**2 < Q(14, 100)**2)
-    verify(Q(1, 2)-e-Q(15, 100) > strip)
-    def bound(e):
-        return 4*(e+1-(1-e)**2)
-    verify(bound(Q(1, 16)) == Q(47, 64) < 1)
-    reject(bound(Q(1, 8)) < 1)
     # For a=b=0 the two phase factors are independently +/-i.
     def possible_pair(c, h):
         return any(-s*t*c == h for s, t in product((-1, 1), repeat=2))
     reject(possible_pair(Q(1, 2), 0))
     verify(possible_pair(Q(1, 2), -Q(1, 2)))
+
+
+def distances():
+    # Interpolate the degree <= 6 slice identity at ten distinct d.
+    # A rational point on the unit circle also makes mu rational.
+    last = -1
+    for j in range(10):
+        r = Q(j, 36)
+        d, c = 2*r/(1+r*r), (1-r*r)/(1+r*r)
+        s = 4*d*(1-d*d)
+        g, mu = 1-2*d*d, 2*d*c
+        verify(0 <= d <= Q(1, 2) and last < s and g >= d)
+        last = s
+        verify(g*g+mu*mu == 1 and mu*c+g*d == s-d)
+        verify(2*d*d*(1+g) == 1-g*g)
+        verify((s-d)**2+d*d-2*g*d*(s-d) == 1-g*g)
+        v = add(scale(-g, A), scale(mu, B))
+        # W0 = (s-d) + c*(1-4d^2)*k, W1 = -d*i - c*j
+        w0 = add(scale(s-d, eye(4)), scale(c*(1-4*d*d), QUAT[3]))
+        w1 = add(scale(-d, A), scale(-c, B))
+        verify(bundle([eye(4), v]) and bundle([w0, w1]))
+        for x, y in ((1, 0), (0, 1), (1, -1)):
+            w = add(scale(x, w0), scale(y, w1))
+            m = (((s-d)*x, d*y), (d*y, d*x))
+            for i, k in product(range(2), repeat=2):
+                coeff = mul(mul((eye(4), A)[i], (eye(4), v)[k]), w)
+                verify(scalar_part(coeff, m[i][k]))
+            error = add(m, ((-s*x, 0), (0, 0)))
+            verify(mul(error, error) == scale(d*d*(x*x+y*y), I))
+            if d*x*y:
+                bad = ((error[0][0], -d*y), error[1])
+                reject(mul(bad, transpose(bad)) == scale(d*d*(x*x+y*y), I))
+        if d:
+            reject(2*d*d*(1-g) == 1-g*g)
+            reject((s-d)**2+d*d+2*g*d*(s-d) == 1-g*g)
+    # The terminal slice is diag(1,1/2) and the off-diagonal
+    # entries of the other slice are 1/2. Check both coefficients.
+    d = g = Q(1, 2)
+    verify(4*d*(1-d*d) == Q(3, 2))
+    verify(1+d*d-2*g*d == 2*d*d*(1+g) == 1-g*g)
+    verify(4*Q(1, 4) == 1 and 4*(Q(1, 64)-Q(1, 4)**3) == 0)
+    for j in range(6, 17):
+        s = Q(j, 4)
+        for x, y in ((1, 0), (Q(3, 5), Q(4, 5)), (0, 1)):
+            err = (((1-s)*x, d*y), (d*y, d*x))
+            slack = add(scale((s-1)**2, I), scale(-1, mul(err, err)))
+            verify(min(slack[0][0], slack[1][1]) >= 0 and
+                   slack[0][0]*slack[1][1] >= slack[0][1]**2)
+
+    # Endpoint lambda = -1. Use four skew Clifford generators for n=3.
+    u, h, j1, j2 = kron(J, eye(4)), kron(Z, A), kron(Z, B), kron(Z, QUAT[3])
+    for k, c in [(0, 1), (Q(3, 5), Q(4, 5)), (1, 0)]:
+        for sign in (-1, 1):
+            w = [add(scale(sign*k, eye(8)), scale(c, h)), j1, j2]
+            verify(bundle(w) and bundle([eye(8), u]))
+            for a, b, j in product(range(2), range(2), range(3)):
+                coeff = mul(mul((eye(8), u)[a], (eye(8), u)[b]), w[j])
+                verify(scalar_part(coeff, sign*k*(-1)**a if a == b and not j else 0))
+            # Replacing the last generator by U still gives a bundle
+            # but creates an unwanted entry in the first column.
+            verify(bundle([w[0], j1, u]))
+            reject(scalar_part(mul(u, u), 0))
+    for s in map(Q, range(-16, 17)):
+        s /= 5
+        k = min(abs(s)/2, 1)
+        verify(max(abs(s)-k, k) == max(abs(s)/2, abs(s)-1))
+        if abs(s) > 2:
+            reject(abs(s)/2 <= 1)
+
+    # x in <1,i>, y in <1,j,k>. The norm identity is quadratic
+    # separately in each coordinate and s, so this is a full grid.
+    def quat(coords):
+        return add(*(scale(c, g) for c, g in zip(coords, QUAT)))
+    for a, b, c, f, h in product((-1, 0, 1), repeat=5):
+        xy = mul(quat((a, b)), quat((c, 0, f, h)))
+        for s in (0, 1, 3):
+            err = add(xy, scale(-s*a*c, eye(4)))
+            sq = (a*a+b*b)*(c*c+f*f+h*h) + s*(s-2)*(a*c)**2
+            verify(mul(err, transpose(err)) == scale(sq, eye(4)))
+    verify(scalar_part(mul(mul(A, B), QUAT[3]), -1))
+    reject(scalar_part(mul(mul(A, B), QUAT[3]), 0))
+    for j in range(5, 13):
+        s = Q(j, 4)
+        k = 1/(4-s)
+        verify(1+2*s*k-s*(4-s)*k*k == 4/(4-s))
+        for p in (-1, 0, 1):
+            for q in (0, 1-p*p):
+                v2 = 4-s-p*p-q
+                verify(s-2*p+v2-1 == 4-(1+p)**2-q >= 0)
+
+    # The (3,3,3) sextic for the common complex line and orthogonal
+    # remaining tangents. Recover its Gram matrix independently from
+    # the four-dimensional projection and the three scalar slices.
+    for x in product((-1, 0, 1), repeat=3):
+        left = quat(x)
+        for s in (1, 2, 3):
+            images = [mul(left, g) for g in (eye(4), A, QUAT[3])]
+            rows = tuple(tuple(mul(v, z)[0][0] - s*x[0]*(i == j == 0)
+                               for j, v in enumerate(images))
+                         for i, z in enumerate(QUAT[:3]))
+            p = tuple(v[0][0] for v in images)
+            q = tuple(mul(v, QUAT[3])[0][0] for v in images)
+            gram = mul(transpose(rows), rows)
+            norm2 = sum(t*t for t in x)
+            slack = add(scale(norm2, eye(3)), scale(-1, gram))
+            a = s*x[0]
+            verify(slack == tuple(tuple(q[i]*q[j]+a*(p[i]*(j == 0)+p[j]*(i == 0))
+                                        - a*a*(i == j == 0) for j in range(3))
+                                  for i in range(3)))
+            if x[0]:
+                reject(slack[0][0] == q[0]**2 + 2*a*p[0])
+            # At l=s+1 the triangle inequality guarantees feasibility.
+            verify(determinant(add(slack, scale(s*(s+2)*norm2, eye(3)))) >= 0)
+
+
+def continuant_terms(y, q):
+    # Sparse integer coefficients. Monomials encode exponents as base-4
+    # digits, so multiplication adds keys (all exponents are <= 2).
+    prev, cur = Counter(), Counter({0: 1})
+    for i, v in enumerate(y):
+        nxt = Counter({k+v: c for k, c in cur.items()})
+        for k, c in prev.items():
+            nxt[k+q[i-1]] -= c
+        prev, cur = cur, nxt
+    return cur
+
+
+def cycle_identity(m):
+    # Enumerate sets of disjoint sides directly, independent of the
+    # continuant recurrence on 3,...,m and its two principal minors.
+    y = [4**i for i in range(m)]
+    q = [4**(m+i) for i in range(m)]
+    t = 4**(2*m)
+    f = Counter({t: -2})
+    for mask in range(1 << m):
+        edges = [i for i in range(m) if mask >> i & 1]
+        used = {v for i in edges for v in (i, (i+1) % m)}
+        if len(used) == 2*len(edges):
+            key = sum(q[i] for i in edges) + sum(y[i] for i in range(m) if i not in used)
+            f[key] += (-1)**len(edges)
+    den = continuant_terms(y[2:], q[2:])
+    left = continuant_terms(y[3:], q[3:])
+    right = continuant_terms(y[2:-1], q[2:])
+    verify({k-y[2]: v for k, v in den.items() if k//y[2] % 4} == left)
+    verify(left[sum(y[3:])] == 1)
+
+    def shifted(v, edge, minor):
+        out = Counter({k+v: c for k, c in den.items()})
+        for k, c in minor.items():
+            out[k+edge] -= c
+        return out
+
+    def times(a, b, shift=0):
+        out = Counter()
+        for i, x in a.items():
+            for j, z in b.items():
+                out[i+j+shift] += x*z
+        return out
+
+    lhs = times(den, f)
+    rhs = times(shifted(y[0], q[-1], right), shifted(y[1], q[1], left))
+    rhs.subtract(times(den, den, q[0]))
+    rhs.subtract({k+t: 2*c for k, c in den.items()})
+    route = sum(q[1:])
+    rhs[route] -= 1
+    verify(lhs == rhs)
+    rhs[route] += 1
+    reject(lhs == rhs)
+    rhs[route] -= 1
+    rhs.update({k+t: 4*c for k, c in den.items()})
+    reject(lhs == rhs)
+
+
+def determinant(matrix):
+    # Fraction-free Bareiss elimination with row swaps.
+    a = [list(row) for row in matrix]
+    n = len(a)
+    sign = prev = 1
+    for k in range(n-1):
+        if not a[k][k]:
+            pivot = next((i for i in range(k+1, n) if a[i][k]), None)
+            if pivot is None:
+                return 0
+            a[k], a[pivot] = a[pivot], a[k]
+            sign = -sign
+        for i in range(k+1, n):
+            for j in range(k+1, n):
+                a[i][j], rem = divmod(a[k][k]*a[i][j]-a[i][k]*a[k][j], prev)
+                assert rem == 0
+        prev = a[k][k]
+    return sign*a[-1][-1]
+
+
+def cycle_pencil(y, sides):
+    n = 4*len(y)
+    a = [[0]*n for _ in range(n)]
+    for i, g in enumerate(sides):
+        for j, k in product(range(4), repeat=2):
+            row, col = 4*i+j, (4*(i+1)+k) % n
+            a[row][row] = y[i]
+            a[row][col] = a[col][row] = -g[j][k]
+    return a
+
+
+def polygons():
+    def path(y, q):
+        prev, cur = 0, 1
+        for i, v in enumerate(y):
+            prev, cur = cur, v*cur-(q[i-1]*prev if i else 0)
+        return cur
+
+    for m in range(3, 13):
+        cycle_identity(m)
+        # The final two noncommuting generators have product AB.
+        # Swapping them reverses the scalar term of the whole cycle.
+        sides = [add(eye(4), QUAT[3])] + [scale((-1)**j*(j+1), eye(4))
+                                          for j in range(1, m-2)] + [A, B]
+        q = [sum(v*v for v in g[0]) for g in sides]
+        prod = eye(4)
+        for g, sq in zip(sides, q):
+            verify(mul(g, transpose(g)) == scale(sq, eye(4)))
+            prod = mul(prod, g)
+        t = prod[0][0]
+        verify(t != 0 and scalar_part(prod, t))
+        for c in (0, -3, 17):
+            y = [17, 23, c, *range(25, 25+m-3)]
+            den = path(y[2:], q[2:])
+            left = path(y[3:], q[3:])
+            right = path(y[2:-1], q[2:])
+            verify(left != 0 and den == c*left + path([0]+y[3:], q[2:]))
+            f = path(y, q)-q[-1]*path(y[1:-1], q[1:])-2*t
+            pencil = cycle_pencil(y, sides)
+            verify(determinant(pencil) == f**4)
+            verify(determinant([r[8:] for r in pencil[8:]]) == den**4)
+            if den:
+                route = eye(4)
+                for g in sides[1:]:
+                    route = mul(transpose(g), route)
+                edge = add(sides[0], scale(Q(1, den), route))
+                reduced = (y[0]-Q(q[-1]*right, den))*(y[1]-Q(q[1]*left, den))
+                verify(mul(edge, transpose(edge)) == scale(reduced-Q(f, den), eye(4)))
+            if c == 17:
+                reject(determinant(cycle_pencil(y, sides[:-2]+[B, A])) == f**4)
+                reject((f+4*t)**4 == f**4)
+        # Force a singular internal chain by clearing the affine root
+        # in the first internal row and column via a diagonal congruence.
+        left = path(y[3:], q[3:])
+        const = path([0]+y[3:], q[2:])
+        y[2] = -const*left
+        scaled = sides.copy()
+        for i in (1, 2):
+            scaled[i] = scale(left, scaled[i])
+        pencil = cycle_pencil(y, scaled)
+        verify(determinant([r[8:] for r in pencil[8:]]) == 0)
+        y[2] = Q(-const, left)
+        f = path(y, q)-q[-1]*path(y[1:-1], q[1:])-2*t
+        verify(determinant(pencil) == (left*left*f)**4)
 
 
 def ring(m, ears):
@@ -246,11 +493,16 @@ def matchings(n, edges):
 
 def coefficients(m, ears):
     # Independent transfer via the differential operators in the paper.
-    poly = Counter({frozenset(range(m)): 1})
-    for i in range(m):
-        poly[frozenset(range(m)) - {i, (i+1) % m}] -= 1
-    if m == 4:
-        poly[frozenset()] += 2
+    # Split on the closing edge and transfer along the open chain.
+    def chain(start, stop):
+        prev, cur = Counter(), Counter({frozenset(): 1})
+        for i in range(start, stop):
+            nxt = Counter({key | {i}: c for key, c in cur.items()})
+            nxt.subtract(prev)
+            prev, cur = cur, nxt
+        return cur
+    poly = chain(0, m)
+    poly.subtract(chain(1, m-1))
     for i in range(ears):
         result = Counter()
         for term, c in poly.items():
@@ -349,7 +601,7 @@ def seven_vertex_table():
 
 
 def polynomials():
-    for m, s in ((3, 3), (4, 3), (4, 4)):
+    for m, s in [(m, 3) for m in range(3, 13)] + [(4, 4)]:
         p = matchings(m+s, ring(m, s))
         top = frozenset(range(m, m+s))
         p[top] -= 2*Q(1, 2)
@@ -572,7 +824,8 @@ def graphs():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable certificate assertions.")
-    for check in (matrices, slices, gaps, elimination, ring_blocks, polynomials,
+    for check in (matrices, slices, gaps, distances, elimination,
+                  ring_blocks, polygons, polynomials,
                   graphs, zero_lengths):
         before = totals.copy()
         check()
